@@ -3,16 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <!-- PREVIEW BUILD — keeps this out of search results while it is a work in
-       progress. REMOVE BEFORE THE REAL LAUNCH, or the live site will never
-       be indexed by Google. -->
-  <meta name="robots" content="noindex, nofollow" />
   <title>Baseline Rally</title>
-  <!-- Link-preview blurb hidden for the client preview. Discord, Slack and
-       iMessage show this as the description under the title when the URL is
-       pasted. Un-comment before launch: it is also Google's search snippet.
   <meta name="description" content="Baseline Rally (BLR) is a Michigan automotive community hosting accessible leisure rallies, meets, and events. It does not matter what you drive." />
-  -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Anton&display=swap" rel="stylesheet" />
@@ -32,13 +24,13 @@
       <!-- Logo lockup: big BLR with the wordmark tucked underneath, matching
            the Canva mock. aria-label carries the real name because the visible
            wordmark is set solid ("baselinerally") to match the artwork. -->
-      <a class="logo logo-lockup" href="index.html" aria-label="Baseline Rally home"><span class="logo-mark">BLR</span><span class="logo-word">Baselinerally</span></a>
+      <a class="logo logo-lockup" href="/" aria-label="Baseline Rally home"><span class="logo-mark">BLR</span><span class="logo-word">Baselinerally</span></a>
       <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="nav-links">&#9776;</button>
       <ul class="nav-links" id="nav-links">
-        <li><a href="index.html">Home</a></li>
-        <li><a href="about.html">About Us</a></li>
-        <li><a href="events.html">Events</a></li>
-        <li><a href="sponsorship.html">Sponsorship</a></li>
+        <li><a href="/">Home</a></li>
+        <li><a href="/about">About Us</a></li>
+        <li><a href="/events">Events</a></li>
+        <li><a href="/sponsorship">Sponsorship</a></li>
       </ul>
     </div>
   </header>
@@ -50,7 +42,7 @@
        The ticker text is duplicated only so the marquee can loop seamlessly,
        so it is hidden from assistive tech to avoid it being announced twice;
        the aria-label is what screen readers actually read out. -->
-  <a class="event-banner" href="events.html" aria-label="Upcoming Baseline Rally events — event details">
+  <a class="event-banner" href="/events" aria-label="Upcoming Baseline Rally events — event details">
     <span class="ticker" aria-hidden="true">Upcoming Baseline Rally Events &nbsp;•&nbsp; Event Details &nbsp;•&nbsp; Upcoming Baseline Rally Events &nbsp;•&nbsp; Event Details</span>
   </a>
 
@@ -63,8 +55,8 @@
       <h1 class="brand-title"><span class="line">Baseline</span><span class="line">Rally</span></h1>
       <p class="tagline">For the Love of Cars</p>
       <div class="container" style="margin-top:34px; display:flex; gap:16px; justify-content:center; flex-wrap:wrap;">
-        <a class="btn" href="events.html">View Events</a>
-        <a class="btn secondary" href="about.html">About Us</a>
+        <a class="btn" href="/events">View Events</a>
+        <a class="btn secondary" href="/about">About Us</a>
       </div>
     </section>
 
@@ -92,17 +84,17 @@
           <div class="card">
             <h3>About Us</h3>
             <p>Who we are and how BLR grew from a parking lot into a community of hundreds.</p>
-            <a class="card-link" href="about.html">Our Story &rarr;</a>
+            <a class="card-link" href="/about">Our Story &rarr;</a>
           </div>
           <div class="card">
             <h3>Events</h3>
             <p>Upcoming rallies, ticket releases, and registration through Eventbrite.</p>
-            <a class="card-link" href="events.html">See Events &rarr;</a>
+            <a class="card-link" href="/events">See Events &rarr;</a>
           </div>
           <div class="card">
             <h3>Sponsorship</h3>
             <p>Connect your business with a growing, passionate local car community.</p>
-            <a class="card-link" href="sponsorship.html">Become a Sponsor &rarr;</a>
+            <a class="card-link" href="/sponsorship">Become a Sponsor &rarr;</a>
           </div>
         </div>
       </div>
@@ -113,15 +105,15 @@
   <footer class="site-footer">
     <div class="container footer-grid">
       <div class="footer-brand">
-        <a class="logo" href="index.html">B<span>L</span>R</a>
+        <a class="logo" href="/">B<span>L</span>R</a>
       </div>
       <div>
         <p class="footer-heading">Explore</p>
         <ul class="footer-links">
-          <li><a href="about.html">About Us</a></li>
-          <li><a href="events.html">Events</a></li>
-          <li><a href="sponsorship.html">Sponsorship</a></li>
-          <li><a href="terms.html">Terms &amp; Conditions</a></li>
+          <li><a href="/about">About Us</a></li>
+          <li><a href="/events">Events</a></li>
+          <li><a href="/sponsorship">Sponsorship</a></li>
+          <li><a href="/terms">Terms &amp; Conditions</a></li>
         </ul>
       </div>
       <div>

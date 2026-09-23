@@ -30,9 +30,19 @@
     });
   }
 
-  // Highlight the current page in the nav
-  var here = location.pathname.split("/").pop() || "index.html";
+
+  // Highlight the current page in the nav.
+  // Compares normalised paths rather than raw href strings, so the link lights
+  // up whether the visitor arrived at "/about", "/about.html" or "/" — GitHub
+  // Pages serves all of those forms.
+  function normalisePath(p) {
+    return p.replace(/\/index\.html$/, "/")
+            .replace(/\.html$/, "")
+            .replace(/\/+$/, "") || "/";
+  }
+  var here = normalisePath(location.pathname);
   document.querySelectorAll(".nav-links a").forEach(function (a) {
-    if (a.getAttribute("href") === here) a.classList.add("active");
+    // a.pathname resolves the href against the current URL for us
+    if (normalisePath(a.pathname) === here) a.classList.add("active");
   });
 })();
