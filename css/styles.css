@@ -3,31 +3,41 @@
    =============================================================== */
 
 /* ---- Fonts ---------------------------------------------------- */
-/* Blade Runner: bundled locally so it works for ALL visitors.
-   local() lets your own installed copy load instantly; the url()
-   fallback covers everyone else via the bundled .ttf. */
+/* Typography, all self-hosted from /fonts:
+     Blade Runner      - the main header only (home hero "Baseline Rally")
+     Barlow Condensed  - page titles and section headings, Bold Italic
+     DM Sans           - body text at 400, navigation and buttons at 700.
+                         One variable file covers both weights. */
 @font-face {
   font-family: "Blade Runner Movie Font";
-  src: local("Blade Runner Movie Font"),
-       url("../fonts/BladeRunnerMovieFont.ttf") format("truetype");
+  src: url("../fonts/BladeRunnerMovieFont.ttf") format("truetype");
   font-display: swap;
 }
+@font-face {
+  font-family: "Barlow Condensed";
+  src: url("../fonts/BarlowCondensed-BoldItalic.woff2") format("woff2");
+  font-weight: 700; font-style: italic; font-display: swap;
+}
+@font-face {
+  font-family: "DM Sans";
+  src: url("../fonts/DMSans-Variable.woff2") format("woff2");
+  font-weight: 400 700; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: "DM Sans";
+  src: url("../fonts/DMSans-Italic-Variable.woff2") format("woff2");
+  font-weight: 400 700; font-style: italic; font-display: swap;
+}
 
-/* !! IMPORTANT — DO NOT set text-transform: uppercase on brand text !!
-   In this font the UPPERCASE slots B, L and R do not contain letters at
-   all — they contain movie logo artwork:
-       B -> running-man figure        (advance width 1.309em)
-       L -> "BLADE" wordmark          (advance width 1.096em)
-       R -> full "BLADE RUNNER" logo  (advance width 4.670em)
-   Those are exactly the letters in "BLR" / "Baseline Rally", so uppercase
-   renders the logo as figure + BLADE + BLADE RUNNER instead of "BLR".
-   The lowercase slots hold the real letterforms, which are drawn as caps
-   anyway. So every brand-font element below forces text-transform:lowercase
-   and the HTML keeps normal "BLR" / "Baseline Rally" text for screen
-   readers and SEO. All other letters are unaffected. */
+/* !! IMPORTANT - DO NOT set text-transform: uppercase on Blade Runner text !!
+   In that font the UPPERCASE slots B, L and R do not contain letters at all -
+   they contain movie logo artwork (B = running-man figure, L = "BLADE",
+   R = the full "BLADE RUNNER" logo). Those are exactly the letters in
+   "Baseline Rally", so uppercase renders movie artwork instead of the title.
+   The lowercase slots hold the real letterforms, drawn as caps anyway, so
+   .hero .brand-title forces text-transform: lowercase. The HTML keeps normal
+   "Baseline Rally" text for screen readers and SEO. */
 
-/* Anton (supporting display font) loaded from Google Fonts in each
-   page <head>. Arial is the always-present fallback. */
 
 /* ---- Design tokens ------------------------------------------- */
 :root {
@@ -44,6 +54,9 @@
      White on #e10600 measures 4.97:1, which clears WCAG AA for body text. */
   --brand-red: #e10600;
   --brand-red-dark: #b00500;
+  /* Events "coming soon" tapes. Sampled from the Website 2.0 PDF. Black text
+     on it measures well over 12:1, so it can carry type at any size. */
+  --brand-yellow: #FFD600;
 
   /* General-purpose accent is a light grey. Everything that used to be red
      (links, card links, status text, footer hovers) inherits this. */
@@ -54,21 +67,13 @@
   --max: 1120px;
   --radius: 0;              /* brutalist: no rounded corners, anywhere */
 
-  /* Letter spacing taken from the Canva mock, converted to em so it scales
-     with font size instead of breaking at different sizes.
-       --track-mark : Canva -21, for the "BLR" marks (header + footer)
-       --track-word : Canva  14, for the long "Baseline Rally" wordmark
-     These are the ONLY two numbers to touch if the spacing needs adjusting —
-     every rule below derives from them. See the note in the handover about
-     which Canva unit scale these assume. */
-  --track-mark: -0.021em;
-  /* Tracks the header lockup's wordmark out to match the BLR above it.
-     Measured, not guessed — see the note on .logo-lockup. */
-  --logo-word-track: 0.089em;
-  --track-word: 0.060em;   /* opened up from 0.014 to match the Canva mock */
-  --brand-font: "Blade Runner Movie Font", "Anton", Arial, sans-serif;
-  --display-font: "Anton", Arial, sans-serif;
-  --body-font: Arial, Helvetica, "Segoe UI", sans-serif;
+  --brand-font: "Blade Runner Movie Font", "Barlow Condensed", Arial, sans-serif;
+  --heading-font: "Barlow Condensed", "Arial Narrow", Arial, sans-serif;
+  --body-font: "DM Sans", Arial, Helvetica, sans-serif;
+  /* Tracking on the hero wordmark. text-indent mirrors it to keep the
+     centring honest (see .hero .brand-title). */
+  --track-word: 0.060em;
+
 }
 
 /* ---- Reset --------------------------------------------------- */
@@ -89,11 +94,13 @@ a:hover { text-decoration: underline; }
 
 .container { width: 100%; max-width: var(--max); margin: 0 auto; padding: 0 20px; }
 
-/* Brand / display typography */
-/* text-transform: lowercase is REQUIRED here — see the @font-face note above */
-.brand-font { font-family: var(--brand-font); letter-spacing: 2px; text-transform: lowercase; }
-h1, h2, h3 { font-family: var(--display-font); line-height: 1.05; letter-spacing: 1px; text-transform: uppercase; margin: 0 0 .5em; }
-h1 { font-size: clamp(2.2rem, 6vw, 4rem); }
+/* Headings: Barlow Condensed Bold Italic */
+h1, h2, h3 { font-family: var(--heading-font); font-weight: 700; font-style: italic; line-height: 1.05; letter-spacing: 1px; text-transform: uppercase; margin: 0 0 .5em; }
+/* Page titles: double the original clamp(2.2rem, 6vw, 4rem). The floor is
+   min(4.4rem, 20vw) rather than a flat 4.4rem: the widest title word,
+   CONDITIONS (4.16em), would overflow a 320px phone at 70px. This stays
+   exactly double from 352px up and shrinks just enough below that. */
+h1 { font-size: clamp(min(4.4rem, 20vw), 12vw, 8rem); }
 h2 { font-size: clamp(1.6rem, 4vw, 2.4rem); }
 h3 { font-size: 1.2rem; letter-spacing: .5px; }
 
@@ -115,43 +122,13 @@ h3 { font-size: 1.2rem; letter-spacing: .5px; }
   display: flex; align-items: center; justify-content: space-between;
   min-height: 72px; gap: 16px;
 }
-.logo {
-  font-family: var(--brand-font);
-  /* 2.8rem, up from 2rem: the lockup's wordmark is 0.22x the mark by design,
-     so at the old size it rendered ~7px and turned to mush. This is the
-     smallest mark that leaves the wordmark legible, and still clears the
-     header's 72px min-height. */
-  font-size: 2.8rem; color: var(--white); letter-spacing: var(--track-mark);
-  text-decoration: none; line-height: 1;
-  /* REQUIRED — see the @font-face note above. "BLR" is all three broken
-     uppercase slots, so without this the logo renders as movie artwork. */
-  text-transform: lowercase;
-}
-/* ---- Header logo lockup ------------------------------------------
-   Big BLR with the wordmark tucked underneath, per the Canva mock. Both
-   lines are sized in em off .logo's font-size, so changing that one value
-   rescales the whole lockup.
-   --logo-word-track is tuned so the wordmark ends up the same width as the
-   mark above it — that flush-both-edges alignment is what makes it read as
-   a designed lockup rather than two stacked words. Retune it if either the
-   mark's tracking or the wordmark's font-size changes. */
-.logo-lockup { display: inline-flex; flex-direction: column; align-items: flex-start; line-height: 1; }
-.logo-lockup .logo-mark { display: block; font-size: 1em; letter-spacing: var(--track-mark); }
-.logo-lockup .logo-word {
-  display: block; font-size: 0.22em;
-  letter-spacing: var(--logo-word-track);
-  /* Negative because the gap is mostly the mark's internal leading (its line
-     box is taller than its cap height), not spacing we added. em here is the
-     wordmark's own font-size, so the tuck scales with the lockup. */
-  margin-top: -0.70em;
-}
-.logo:hover { color: var(--accent); text-decoration: none; }
-.logo span { color: var(--accent); }
-
-/* Header logo is solid white. `inherit` (rather than a hard-coded white)
-   means the L follows the parent on hover too, so all three letters
-   recolor together instead of the L sitting there already-red. */
-.site-header .logo span { color: inherit; }
+/* Logo artwork: img/blr-logo.png is white letterforms with a dark keyline,
+   inverted from the supplied black-on-transparent file so it reads on the
+   near-black header. Height sets the size and width follows from the image,
+   so the proportions can't drift. */
+.logo { display: inline-block; line-height: 0; text-decoration: none; }
+.logo img { height: 52px; width: auto; display: block; }
+.logo:hover { opacity: .85; text-decoration: none; }
 
 .nav-links { display: flex; gap: 8px; list-style: none; margin: 0; padding: 0; align-items: center; }
 .nav-links a {
@@ -182,7 +159,7 @@ h3 { font-size: 1.2rem; letter-spacing: .5px; }
 /* Keyboard users need to see focus land on the banner too, not just hover. */
 .event-banner:focus-visible { outline: 3px solid var(--white); outline-offset: -3px; }
 .event-banner .ticker {
-  display: inline-block; white-space: nowrap; font-family: var(--display-font);
+  display: inline-block; white-space: nowrap; font-family: var(--body-font); font-weight: 700;
   letter-spacing: 2px; text-transform: uppercase; font-size: 1rem;
   animation: scroll-left 18s linear infinite;
 }
@@ -197,21 +174,30 @@ h3 { font-size: 1.2rem; letter-spacing: .5px; }
 /* ---- Hero --------------------------------------------------- */
 .hero {
   position: relative; text-align: center;
-  padding: clamp(64px, 14vw, 150px) 20px;
+  /* Less below than above: the buttons are the end of the block, and a full
+     150px under them left them floating away from the divider. */
+  padding: clamp(64px, 14vw, 150px) 20px clamp(56px, 5vw, 120px);
   /* The red glow went with the red banner — a flat grey ramp lets the
      wordmark carry the page instead of competing with a coloured wash. */
   background: linear-gradient(180deg, #171717, #0d0d0d);
   border-bottom: 1px solid var(--border);
 }
-/* text-transform overrides the uppercase inherited from the h1 rule —
-   REQUIRED, see the @font-face note above ("Baseline Rally" has B, L and R). */
 /* text-indent cancels the trailing letter-space. CSS puts letter-spacing
    after the LAST character as well, so centred text drifts left by half the
    tracking (6px here => 3px). Indenting by the same amount re-centres it.
    Keep text-indent equal to letter-spacing on any centred text. */
-.hero .brand-title { font-family: var(--brand-font); font-size: clamp(3rem, 12vw, 7rem); letter-spacing: var(--track-word); text-indent: var(--track-word); margin: 0; text-transform: lowercase; }
-/* Hero wordmark is white on black — no red. (A .accent rule lived here and
-   coloured "Rally"; removed once the title went monochrome.) */
+/* Blade Runner. text-transform: lowercase is REQUIRED (see the note under
+   @font-face), and font-style: normal stops it inheriting the headings'
+   italic, which would put a fake slant on an already oblique face. */
+/* Size keeps growing with the window, with no cap. The vw + rem mix makes the
+   wordmark about 71% of the width on a phone (same as before), easing to
+   about 55% on wide screens, so it fills a big monitor without swamping it. */
+.hero .brand-title { font-family: var(--brand-font); font-size: max(3rem, calc(8.3vw + 1.1rem)); letter-spacing: var(--track-word); text-indent: var(--track-word); margin: 0; font-style: normal; text-transform: lowercase;
+  /* Matches the logo: black letters with a white outline. paint-order puts the
+     stroke behind the fill, so only its outer half shows and the letterforms
+     keep their full weight. In em so the outline scales with the title. */
+  color: #000; -webkit-text-stroke: 0.05em #fff; paint-order: stroke fill;
+}
 .hero p.tagline { color: var(--muted); font-size: 1.2rem; margin-top: 14px; text-transform: uppercase; letter-spacing: 3px; text-indent: 3px; }
 /* On pages where the heading is the hero's only content, drop its bottom
    margin — otherwise it stacks onto the hero's padding and the heading sits
@@ -219,18 +205,13 @@ h3 { font-size: 1.2rem; letter-spacing: .5px; }
    tagline keep the gap between the two. */
 .hero h1:last-child { margin-bottom: 0; }
 
-/* Optical correction for the oblique face. With the tracking cancelled above,
-   the title's advance box is now mathematically centred — but this typeface
-   slants right, so the ink overhangs its box (the Y's apex juts further right
-   than the B's base juts left) and the wordmark still reads right-of-centre.
-   Measured at 7.5px of overhang on a 112px title = 0.067em, so an em value
-   stays correct at every font size.
-   Because the wordmark is stacked, each line gets its own correction — the
-   overhang depends on which letter ends the line, and "Baseline" (E) leans
-   less than "Rally" (Y). Values are in em so they hold at every font size. */
+/* Each word on its own line, plus an optical correction for Blade Runner's
+   slant: its ink overhangs the advance box to the right, so a mathematically
+   centred line still reads right of centre. Measured per line because the
+   lean depends on the last letter. In em, so it holds at every size. */
 .hero .brand-title .line { display: block; position: relative; }
-.hero .brand-title .line:nth-child(1) { left: -0.031em; }  /* "Baseline" ends in E: measured 3.5px lean at 112px */
-.hero .brand-title .line:nth-child(2) { left: -0.067em; }  /* "Rally" ends in Y: measured 7.5px lean at 112px */
+.hero .brand-title .line:nth-child(1) { left: -0.031em; }  /* "Baseline" ends in E */
+.hero .brand-title .line:nth-child(2) { left: -0.067em; }  /* "Rally" ends in Y */
 
 /* image placeholder box */
 .media-placeholder {
@@ -239,7 +220,7 @@ h3 { font-size: 1.2rem; letter-spacing: .5px; }
     repeating-linear-gradient(45deg, #131313, #131313 18px, #171717 18px, #171717 36px);
   border: 1px dashed var(--border); border-radius: var(--radius);
   color: var(--muted); text-transform: uppercase; letter-spacing: 2px;
-  font-family: var(--display-font); text-align: center; padding: 24px;
+  font-family: var(--body-font); font-weight: 700; text-align: center; padding: 24px;
 }
 
 /* Photo frame. Reserves a 3:2 box before the image loads so the page below
@@ -255,13 +236,84 @@ h3 { font-size: 1.2rem; letter-spacing: .5px; }
 /* Event flyers are 4:5 portrait. The ratio has to match the artwork exactly —
    object-fit: cover would otherwise crop text off a poster. */
 .media-frame.poster { aspect-ratio: 4 / 5; }
+/* ---- Photo carousel (js/carousel.js) ----------------------------
+   Brief p.3: centred 16:9 frame at every size, 5s crossfade, looping.
+   aspect-ratio reserves the frame before any photo loads, so nothing below it
+   shifts. Photos are cropped with object-fit: cover and never stretched; set a
+   per-photo focal point with an inline object-position on the <img>. */
+.carousel {
+  position: relative; aspect-ratio: 16 / 9; overflow: hidden;
+  background: repeating-linear-gradient(45deg, #131313, #131313 18px, #171717 18px, #171717 36px);
+  border: 1px solid var(--border);
+  touch-action: pan-y;          /* vertical scroll stays native; horizontal swipes are ours */
+}
+.carousel:focus-visible { outline: 3px solid var(--white); outline-offset: 3px; }
+.carousel-track { position: absolute; inset: 0; }
+.carousel-slide {
+  position: absolute; inset: 0; margin: 0;
+  opacity: 0; transition: opacity .9s ease;
+}
+.carousel-slide.is-active { opacity: 1; }
+.carousel-slide img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+/* Controls: square to match the site, quiet until wanted. Always present so
+   touch users can tap them; brighter on hover or keyboard focus. */
+.carousel-btn {
+  position: absolute; z-index: 2;
+  width: 44px; height: 44px; padding: 0;
+  display: flex; align-items: center; justify-content: center;
+  background: rgba(10,10,10,.55); color: #fff;
+  border: 1px solid rgba(255,255,255,.25); border-radius: 0; cursor: pointer;
+  opacity: .75; transition: opacity .15s ease, background .15s ease;
+}
+.carousel:hover .carousel-btn, .carousel-btn:focus-visible { opacity: 1; }
+.carousel-btn:hover { background: rgba(10,10,10,.8); }
+.carousel-btn:focus-visible { outline: 3px solid var(--white); outline-offset: 2px; }
+.carousel-btn svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.5; }
+.carousel-prev   { left: 12px;  top: 50%; transform: translateY(-50%); }
+.carousel-next   { right: 12px; top: 50%; transform: translateY(-50%); }
+.carousel-toggle { right: 12px; bottom: 12px; }
+/* Pause icon while playing, play icon while paused */
+.carousel-toggle .icon-play { display: none; }
+.carousel.is-paused .carousel-toggle .icon-play  { display: block; }
+.carousel.is-paused .carousel-toggle .icon-pause { display: none; }
+.carousel-count {
+  position: absolute; z-index: 2; left: 12px; bottom: 12px; margin: 0;
+  padding: 4px 9px; background: rgba(10,10,10,.55); color: #fff;
+  font-family: var(--body-font); font-weight: 700; font-size: 13px; letter-spacing: 1px;
+}
+/* Controls stay hidden until the script has started (is-ready), so a visitor
+   without JavaScript never sees arrows that do nothing. */
+.carousel:not(.is-ready) .carousel-btn, .carousel:not(.is-ready) .carousel-count { display: none; }
+/* One photo: no controls at all (brief) */
+.carousel.is-single .carousel-btn, .carousel.is-single .carousel-count { display: none; }
+
+/* Visually hidden, still read by screen readers */
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .carousel-slide { transition: none; }   /* still browsable, no fade */
+}
+
+/* Captioned photo (About). The figure carries the 50px gap the bare frame used
+   to, so the caption stays tight to the photo and clearly apart from the story.
+   Slightly smaller than the 17px body text, centred, muted. */
+.photo-figure { margin: 0 0 50px; }
+.photo-figure figcaption {
+  margin-top: 14px; text-align: center;
+  font-family: var(--body-font); font-size: 15px; line-height: 1.5; color: var(--muted);
+}
+
 
 /* ---- Buttons ------------------------------------------------ */
 /* Square, hard-edged, no lift on hover — the hover is a straight
    colour inversion, which is the brutalist move. */
 .btn {
   display: inline-block; background: var(--white); color: var(--black);
-  font-family: var(--display-font); text-transform: uppercase; letter-spacing: 2px; text-indent: 2px;
+  font-family: var(--body-font); font-weight: 700; text-transform: uppercase; letter-spacing: 2px; text-indent: 2px;
   padding: 15px 34px; border-radius: 0; border: 2px solid var(--white);
   cursor: pointer; transition: background .12s ease, color .12s ease, border-color .12s ease;
 }
@@ -280,7 +332,7 @@ h3 { font-size: 1.2rem; letter-spacing: .5px; }
 /* No text-transform: the creed is set in the sentence case written in the
    HTML, so the copy in the markup is exactly what renders. text-indent
    matches letter-spacing to keep the centring honest (see .brand-title). */
-.creed { text-align: center; font-family: var(--display-font); letter-spacing: 1px; text-indent: 1px; font-size: 1.3rem; line-height: 1.5; margin: 32px 0; color: var(--white); }
+.creed { text-align: center; font-family: var(--body-font); font-weight: 700; font-style: italic; letter-spacing: 1px; text-indent: 1px; font-size: 1.3rem; line-height: 1.5; margin: 32px 0; color: var(--white); }
 /* Creed text is deliberately one uniform colour on both pages — no emphasis
    span. (A .creed .accent rule used to live here; removed once unused.) */
 
@@ -290,18 +342,121 @@ h3 { font-size: 1.2rem; letter-spacing: .5px; }
    the "card-link" inside it is clickable, and that link keeps its own hover,
    so nothing loses its affordance. (transition removed with the hover: with
    nothing left to animate it was dead weight.) */
+/* Column layout pins each card's link to the bottom (margin-top: auto), so
+   the links line up across a row even when one description wraps to fewer
+   lines. align-self keeps the link only as wide as its text. */
 .card {
   background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius);
   padding: 30px 26px; text-align: center;
+  display: flex; flex-direction: column;
 }
 .card h3 { color: var(--white); }
 .card p { color: var(--muted); margin: 0 0 18px; }
-.card a.card-link { color: var(--accent); font-family: var(--display-font); text-transform: uppercase; letter-spacing: 1px; }
+.card a.card-link { color: var(--accent); font-family: var(--body-font); font-weight: 700; text-transform: uppercase; letter-spacing: 1px;
+  margin-top: auto; align-self: center; }
+
+
+/* ---- 2027 "coming soon" display (Events, brief p.5) ----------------
+   The heading stays still; two angled yellow tapes scroll
+   in opposite directions. Each tape is 120% wide so its angled ends never
+   show, and the panel's overflow: hidden clips them, so the page can't
+   scroll sideways on a phone. Each track holds two identical halves and
+   moves by exactly -50%, which makes the loop seamless. */
+.coming-soon {
+  position: relative; overflow: hidden; text-align: center;
+  background: var(--panel); border: 1px solid var(--border);
+  /* bottom padding clears the 40px pause button sitting in the corner */
+  padding: clamp(40px, 6vw, 64px) 0 64px;
+}
+.coming-soon-title { font-size: clamp(2.6rem, 7vw, 4.4rem); color: var(--white); margin: 0 20px; }
+.coming-soon-tapes { position: relative; height: clamp(130px, 18vw, 200px); margin: clamp(18px, 3vw, 28px) 0; }
+.tape {
+  position: absolute; left: -10%; width: 120%; top: 50%;
+  background: var(--brand-yellow); color: #000;
+  overflow: hidden; white-space: nowrap; padding: .32em 0; line-height: 1;
+  font-family: var(--heading-font); font-weight: 700; font-style: italic;
+  text-transform: uppercase; letter-spacing: .02em;
+  font-size: clamp(1.3rem, 4vw, 2.3rem);
+  box-shadow: 0 3px 0 rgba(0,0,0,.35);
+}
+/* Both centred on the same line so they cross in the middle, as in the PDF.
+   The angles do the separating; a narrow screen needs steeper ones, because
+   the same angle across a short tape barely parts the two ends. */
+.tape-a { transform: translateY(-50%) rotate(-6deg); }
+.tape-b { transform: translateY(-50%) rotate(5deg); }
+@media (max-width: 600px) {
+  .tape-a { transform: translateY(-50%) rotate(-10deg); }
+  .tape-b { transform: translateY(-50%) rotate(9deg); }
+}
+.tape-track { display: inline-flex; animation: tape-left 32s linear infinite; }
+.tape-b .tape-track { animation-name: tape-right; }
+.tape-track span { padding-right: .55em; }
+@keyframes tape-left  { from { transform: translateX(0); }    to { transform: translateX(-50%); } }
+@keyframes tape-right { from { transform: translateX(-50%); } to { transform: translateX(0); } }
+/* Pause control: WCAG asks for one on anything that moves for more than 5s.
+   Square, like the carousel's. Shown by main.js, so it never appears dead. */
+.coming-soon-pause {
+  /* Bottom-right: it sits in the panel's 64px bottom padding, below the
+     sponsor link, so it stays clear even at 320px, where the top-right
+     corner collides with the title. */
+  position: absolute; bottom: 12px; right: 12px; width: 40px; height: 40px; padding: 0;
+  display: flex; align-items: center; justify-content: center;
+  background: transparent; color: var(--muted); border: 1px solid var(--border); border-radius: 0; cursor: pointer;
+}
+.coming-soon-pause[hidden] { display: none; }
+.coming-soon-pause:hover { color: var(--white); border-color: var(--muted); }
+.coming-soon-pause:focus-visible { outline: 3px solid var(--white); outline-offset: 2px; }
+.coming-soon-pause svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.5; }
+.coming-soon-pause .icon-play { display: none; }
+.coming-soon.is-paused .coming-soon-pause .icon-play  { display: block; }
+.coming-soon.is-paused .coming-soon-pause .icon-pause { display: none; }
+.coming-soon.is-paused .tape-track { animation-play-state: paused; }
+
+@media (prefers-reduced-motion: reduce) {
+  .tape-track { animation: none; }               /* still tapes, as in the mockup */
+  .coming-soon-pause { display: none !important; } /* nothing to pause */
+}
+
+
+/* "Interested in sponsoring our next event?" (brief p.5). Yellow to match the
+   tapes; the arrow is aria-hidden so screen readers just hear the question.
+   Hover nudges the arrow and adds an underline; keyboard focus gets the same
+   white outline as every other control on the site. */
+.coming-soon-link {
+  display: inline-block; margin: 18px 20px 0;
+  font-family: var(--body-font); font-weight: 700; font-size: 1rem;
+  color: var(--brand-yellow); text-decoration: none;
+}
+.coming-soon-link span { display: inline-block; transition: transform .15s ease; }
+.coming-soon-link:hover { text-decoration: underline; text-underline-offset: 4px; }
+.coming-soon-link:hover span { transform: translateX(4px); }
+.coming-soon-link:focus-visible { outline: 3px solid var(--white); outline-offset: 4px; }
+@media (prefers-reduced-motion: reduce) { .coming-soon-link span { transition: none; } }
+
+/* Sponsorship contact line + Copy email (brief p.6) */
+.sponsor-contact { color: var(--muted); margin-top: 18px; }
+/* The address must stay fully visible (brief). At the strip's 1.3rem it is 289px
+   wide, which overflows a 320px phone; 5vw keeps it on one line down to 320px.
+   overflow-wrap is the backstop for anything narrower. */
+.contact-strip .sponsor-contact a { font-size: clamp(1rem, 5vw, 1.3rem); overflow-wrap: anywhere; }
+.copy-email {
+  margin-left: 10px; vertical-align: middle;
+  font-family: var(--body-font); font-weight: 700; font-size: 12px;
+  letter-spacing: 1px; text-transform: uppercase;
+  color: var(--white); background: transparent;
+  border: 1px solid var(--border); border-radius: 0;
+  padding: 7px 12px; min-height: 32px; cursor: pointer;
+}
+.copy-email[hidden] { display: none; }
+.copy-email:hover { border-color: var(--white); }
+.copy-email:focus-visible { outline: 3px solid var(--white); outline-offset: 2px; }
+.copy-email.is-copied { color: var(--black); background: var(--white); border-color: var(--white); }
+.copy-status { min-height: 1.5em; margin: 8px 0 0; font-size: 14px; color: var(--muted); }
 
 /* status message (events coming soon) */
 .status-block { text-align: center; padding: 60px 20px; }
 .status-block .big {
-  font-family: var(--display-font); text-transform: uppercase; letter-spacing: 4px; text-indent: 4px;
+  font-family: var(--heading-font); font-weight: 700; font-style: italic; text-transform: uppercase; letter-spacing: 4px; text-indent: 4px;
   font-size: clamp(2rem, 7vw, 3.6rem); color: var(--accent); margin: 0 0 16px;
 }
 .status-block p { color: var(--muted); }
@@ -311,11 +466,11 @@ h3 { font-size: 1.2rem; letter-spacing: .5px; }
   display: grid; grid-template-columns: 1fr 1fr; gap: 34px; align-items: start;
   background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius); padding: 30px;
 }
-.event-card .meta .date { color: var(--accent); font-family: var(--display-font); letter-spacing: 2px; text-transform: uppercase; }
+.event-card .meta .date { color: var(--accent); font-family: var(--body-font); font-weight: 700; letter-spacing: 2px; text-transform: uppercase; }
 .event-card .meta h2 { margin: .3em 0 .6em; }
 .event-card .meta p { color: var(--muted); }
 .event-card .meta .venue {
-  color: var(--white); font-family: var(--display-font); letter-spacing: 1px;
+  color: var(--white); font-family: var(--body-font); font-weight: 700; letter-spacing: 1px;
   text-transform: uppercase; font-size: .95rem; line-height: 1.6; margin-top: 1.6em;
 }
 /* The ticket button is inline-block, so it would otherwise butt straight up
@@ -324,7 +479,7 @@ h3 { font-size: 1.2rem; letter-spacing: .5px; }
 
 /* contact strip */
 .contact-strip { text-align: center; }
-.contact-strip a { font-family: var(--display-font); font-size: 1.3rem; letter-spacing: 1px; }
+.contact-strip a { font-family: var(--body-font); font-weight: 700; font-size: 1.3rem; letter-spacing: 1px; }
 
 /* ---- Terms page -------------------------------------------- */
 /* padding matches .container's 20px — this block sits directly in the
@@ -347,7 +502,7 @@ h3 { font-size: 1.2rem; letter-spacing: .5px; }
 .footer-grid { display: flex; flex-wrap: wrap; gap: 30px; justify-content: space-between; align-items: flex-start; }
 /* Larger than the header mark — with the description line gone it is the only
    thing left in this column, so it carries the footer on its own. */
-.footer-brand .logo { font-size: 3.2rem; }
+.footer-brand .logo img { height: 64px; }
 .footer-links { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
 .footer-links a, .footer-social a { color: var(--muted); }
 .footer-links a:hover, .footer-social a:hover { color: var(--accent); }
@@ -356,7 +511,7 @@ h3 { font-size: 1.2rem; letter-spacing: .5px; }
    pair a single click/tap target rather than two adjacent ones. */
 .footer-social a { display: inline-flex; align-items: center; gap: 8px; }
 .footer-social a img { width: 22px; height: 22px; display: block; }
-.footer-heading { font-family: var(--display-font); text-transform: uppercase; letter-spacing: 1px; font-size: .9rem; color: var(--white); margin: 0 0 12px; }
+.footer-heading { font-family: var(--body-font); font-weight: 700; text-transform: uppercase; letter-spacing: 1px; font-size: .9rem; color: var(--white); margin: 0 0 12px; }
 .copyright { text-align: center; color: var(--muted); font-size: .9rem; margin-top: 36px; border-top: 1px solid var(--border); padding-top: 20px; }
 
 /* page wrapper so footer sits at bottom */

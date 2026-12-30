@@ -5,9 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Baseline Rally &middot; Events</title>
   <meta name="description" content="Upcoming Baseline Rally events and ticket sales, hosted through Eventbrite." />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Anton&display=swap" rel="stylesheet" />
+  <!-- Preload the faces used above the fold so text renders in the brand
+       fonts on first paint rather than swapping in late. Blade Runner is home-page only,
+       so it is not preloaded here. -->
+  <link rel="preload" href="/fonts/DMSans-Variable.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/BarlowCondensed-BoldItalic.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="css/styles.css" />
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
   <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png" />
@@ -18,7 +20,7 @@
 
   <header class="site-header">
     <div class="container nav">
-      <a class="logo logo-lockup" href="/" aria-label="Baseline Rally home"><span class="logo-mark">BLR</span><span class="logo-word">Baselinerally</span></a>
+      <a class="logo" href="/" aria-label="Baseline Rally home"><img src="/img/blr-logo.png" width="585" height="240" alt="" /></a>
       <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="nav-links">&#9776;</button>
       <ul class="nav-links" id="nav-links">
         <li><a href="/">Home</a></li>
@@ -38,51 +40,72 @@
     <section class="section">
       <div class="container">
 
-        <!-- LIVE EVENT. When the rally has passed, comment this card out and
-             un-comment the "Events Coming Soon" block below it. -->
+        <!-- ============================================================
+             2027 EVENTS - temporary "coming soon" display (brief p.5).
+             This is the page's default state while no event is listed. When
+             an event is announced, comment this block out and fill in the
+             EVENT AVAILABLE template further down.
+             The tape lettering is decorative, so it is hidden from screen
+             readers; the sr-only line says "coming soon" once instead of 32
+             times. Each tape holds two identical halves so the scroll loops
+             seamlessly.
+             ============================================================ -->
+        <div class="coming-soon">
+          <h2 class="coming-soon-title">2027 Events</h2>
+          <p class="sr-only">Coming soon.</p>
+          <div class="coming-soon-tapes" aria-hidden="true">
+            <div class="tape tape-a"><div class="tape-track"><span>/// Coming soon</span><span>/// Coming soon</span><span>/// Coming soon</span><span>/// Coming soon</span><span>/// Coming soon</span><span>/// Coming soon</span><span>/// Coming soon</span><span>/// Coming soon</span><span>/// Coming soon</span><span>/// Coming soon</span><span>/// Coming soon</span><span>/// Coming soon</span><span>/// Coming soon</span><span>/// Coming soon</span><span>/// Coming soon</span><span>/// Coming soon</span></div></div>
+            <div class="tape tape-b"><div class="tape-track"><span>/// Coming soon</span><span>/// Coming soon</span><span>/// Coming soon</span><span>/// Coming soon</span><span>/// Coming soon</span><span>/// Coming soon</span><span>/// Coming soon</span><span>/// Coming soon</span><span>/// Coming soon</span><span>/// Coming soon</span><span>/// Coming soon</span><span>/// Coming soon</span><span>/// Coming soon</span><span>/// Coming soon</span><span>/// Coming soon</span><span>/// Coming soon</span></div></div>
+          </div>
+          <a class="coming-soon-link" href="/sponsorship">Interested in sponsoring our next event? <span aria-hidden="true">&rarr;</span></a>
+          <button class="coming-soon-pause" type="button" data-motion-toggle aria-label="Pause animation" hidden><svg class="icon-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg><svg class="icon-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg></button>
+        </div>
+
+        <!-- Photo carousel (js/carousel.js). Slides live here so each page's set
+             can be changed on its own: add, remove or reorder <figure>s.
+             Most Events slides reuse files from img/carousel/home/ (same photos,
+             so no duplicate copies); only the Events-only shots are in events/.
+             The FIRST slide must keep a real src and class is-active, so it
+             shows with no fade and even without JavaScript. The rest use
+             data-src and load just before they show.
+             To protect a subject from the 16:9 crop, add style="object-position: X% Y%". -->
+        <div class="carousel" style="margin-top:50px;" data-carousel role="region" aria-roledescription="carousel" aria-label="Baseline Rally event photos" tabindex="0">
+          <div class="carousel-track">
+            <figure class="carousel-slide is-active"><img src="img/carousel/events/events-02-1600.jpg" srcset="img/carousel/events/events-02-800.jpg 800w, img/carousel/events/events-02-1600.jpg 1600w" sizes="(max-width: 1120px) calc(100vw - 40px), 1080px" width="1600" height="1067" fetchpriority="high" alt="A Baseline Rally meet on a waterfront parking lot, with rows of cars, attendees walking between them, and the Blue Water Bridge in the background." /></figure>
+            <figure class="carousel-slide"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="img/carousel/events/events-01-1600.jpg" data-srcset="img/carousel/events/events-01-800.jpg 800w, img/carousel/events/events-01-1600.jpg 1600w" sizes="(max-width: 1120px) calc(100vw - 40px), 1080px" width="1600" height="1067" decoding="async" alt="Rally attendees gathered around a white Cadillac with its hood up, between a black Chevrolet Camaro and a blue Dodge Challenger." /></figure>
+            <figure class="carousel-slide"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="img/carousel/home/home-03-1600.jpg" data-srcset="img/carousel/home/home-03-800.jpg 800w, img/carousel/home/home-03-1600.jpg 1600w" sizes="(max-width: 1120px) calc(100vw - 40px), 1080px" width="1600" height="1067" decoding="async" alt="Rally cars parked along a lot behind a row of buildings as attendees mingle." /></figure>
+            <figure class="carousel-slide"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="img/carousel/home/home-04-1600.jpg" data-srcset="img/carousel/home/home-04-800.jpg 800w, img/carousel/home/home-04-1600.jpg 1600w" sizes="(max-width: 1120px) calc(100vw - 40px), 1080px" width="1600" height="1067" decoding="async" alt="A large group of rally attendees posing outside the Motor City Car Club, with a white Porsche in rainbow livery in front." /></figure>
+            <figure class="carousel-slide"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="img/carousel/home/home-08-1600.jpg" data-srcset="img/carousel/home/home-08-800.jpg 800w, img/carousel/home/home-08-1600.jpg 1600w" sizes="(max-width: 1120px) calc(100vw - 40px), 1080px" width="1600" height="1067" decoding="async" alt="Rally cars lined up in a parking lot beside a blue hangar." /></figure>
+            <figure class="carousel-slide"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="img/carousel/home/home-15-1600.jpg" data-srcset="img/carousel/home/home-15-800.jpg 800w, img/carousel/home/home-15-1600.jpg 1600w" sizes="(max-width: 1120px) calc(100vw - 40px), 1080px" width="1600" height="1067" decoding="async" alt="Attendees chatting beside cars parked at a house during a rally stop." /></figure>
+            <figure class="carousel-slide"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="img/carousel/home/home-30-1600.jpg" data-srcset="img/carousel/home/home-30-800.jpg 800w, img/carousel/home/home-30-1600.jpg 1600w" sizes="(max-width: 1120px) calc(100vw - 40px), 1080px" width="1600" height="1067" decoding="async" alt="Attendees standing in a lot beside a warehouse as rally cars line up." /></figure>
+            <figure class="carousel-slide"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="img/carousel/home/home-31-1600.jpg" data-srcset="img/carousel/home/home-31-800.jpg 800w, img/carousel/home/home-31-1600.jpg 1600w" sizes="(max-width: 1120px) calc(100vw - 40px), 1080px" width="1600" height="1067" decoding="async" alt="A crowd of rally attendees gathered in a parking lot." /></figure>
+            <figure class="carousel-slide"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="img/carousel/home/home-45-1600.jpg" data-srcset="img/carousel/home/home-45-800.jpg 800w, img/carousel/home/home-45-1600.jpg 1600w" sizes="(max-width: 1120px) calc(100vw - 40px), 1080px" width="1600" height="1067" decoding="async" alt="The Baseline Rally group in matching event shirts, gathered around a grey Ford Mustang and a white Chevrolet Corvette." /></figure>
+            <figure class="carousel-slide"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="img/carousel/home/home-01-1600.jpg" data-srcset="img/carousel/home/home-01-800.jpg 800w, img/carousel/home/home-01-1600.jpg 1600w" sizes="(max-width: 1120px) calc(100vw - 40px), 1080px" width="1600" height="1067" decoding="async" alt="Rally participants signing in at a table beside a &quot;The Route&quot; sign." /></figure>
+          </div>
+          <button class="carousel-btn carousel-prev" type="button" aria-label="Previous photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+          <button class="carousel-btn carousel-next" type="button" aria-label="Next photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+          <button class="carousel-btn carousel-toggle" type="button" aria-label="Pause slideshow"><svg class="icon-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg><svg class="icon-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg></button>
+          <p class="carousel-count" aria-hidden="true">1 / 10</p>
+          <p class="carousel-live sr-only" aria-live="polite"></p>
+        </div>
+
+        <!-- ============================================================
+             EVENT AVAILABLE template - to list an event, copy this card above
+             the photo carousel, fill it in, and comment out the 2027 display.
+             The flyer frame is 4:5 portrait (Instagram size); export flyers at
+             1080x1350 so nothing gets cropped. Replace EVENTBRITE_LINK with the
+             real ticket URL.
+             ============================================================
         <div class="event-card">
           <div class="media-frame poster">
-            <img src="img/event-fall-rally.jpg" width="1080" height="1350"
-                 alt="Event flyer: BLR East to West Fall Rally, Detroit to Grand Rapids, Saturday October 10th, tickets available now." />
+            <img src="img/EVENT-FLYER.jpg" width="1080" height="1350" alt="Event flyer: EVENT NAME, DATE, PLACE." />
           </div>
           <div class="meta">
-            <p class="date">Saturday, October 10, 2026</p>
-            <h2>East to West Fall Rally</h2>
-            <p>Tickets are on sale now through Eventbrite.</p>
-            <p class="venue">Detroit &rarr; Grand Rapids</p>
-            <a class="btn" href="https://www.eventbrite.com/e/baseline-rally-east-to-west-fall-rally-tickets-1995990881457?aff=ebdsoporgprofile"
-               target="_blank" rel="noopener">Purchase Tickets</a>
-          </div>
-        </div>
-
-        <!-- Featured photo sits below the event card so the live event leads
-             the page. margin-top rather than -bottom now that it trails. -->
-        <div class="media-frame" style="margin-top:50px;">
-          <img src="img/events-featured.jpg" width="1600" height="1067"
-               alt="A Baseline Rally meet on a waterfront parking lot, with rows of cars, attendees walking between them, and the Blue Water Bridge in the background." />
-        </div>
-
-        <!-- ============================================================
-             NO EVENT AVAILABLE (default state) — un-comment this and comment
-             out the event card above once the event has passed.
-             ============================================================
-        <div class="status-block" id="no-event">
-          <p class="big">Events Coming Soon</p>
-          <p>Follow <a href="https://www.instagram.com/baselinerally.official" target="_blank" rel="noopener">@baselinerally.official</a> for future rally announcements and ticket-release information.</p>
-        </div>
-        ============================================================ -->
-
-        <!-- ============================================================
-             EVENT AVAILABLE template — fill in and un-comment when live.
-             Replace EVENTBRITE_LINK with the real URL when provided.
-             ============================================================
-        <div class="event-card">
-          <div class="media-placeholder">Featured Event Image — add from Dropbox</div>
-          <div class="meta">
-            <p class="date">Event Date — e.g. Saturday, September 12, 2026</p>
+            <p class="date">Saturday, Month Day, 2027</p>
             <h2>Event Name</h2>
-            <p>Short event description goes here. A scenic route, a great destination, and good company.</p>
-            <a class="btn" href="EVENTBRITE_LINK" target="_blank" rel="noopener">View Event &amp; Purchase Tickets</a>
+            <p>Tickets are on sale now through Eventbrite.</p>
+            <p class="venue">Start &rarr; Finish</p>
+            <a class="btn" href="EVENTBRITE_LINK" target="_blank" rel="noopener">Purchase Tickets</a>
           </div>
         </div>
         -->
@@ -94,7 +117,7 @@
   <footer class="site-footer">
     <div class="container footer-grid">
       <div class="footer-brand">
-        <a class="logo" href="/">B<span>L</span>R</a>
+        <a class="logo" href="/" aria-label="Baseline Rally home"><img src="/img/blr-logo.png" width="585" height="240" alt="" /></a>
       </div>
       <div>
         <p class="footer-heading">Explore</p>
@@ -117,10 +140,11 @@
       </div>
     </div>
     <div class="container">
-      <p class="copyright">&copy; 2026 Baseline Rally LLC. All rights reserved.</p>
+      <p class="copyright">&copy; 2027 Baseline Rally LLC. All rights reserved.</p>
     </div>
   </footer>
 
   <script src="js/main.js"></script>
+  <script src="js/carousel.js"></script>
 </body>
 </html>

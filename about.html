@@ -5,9 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Baseline Rally &middot; About Us</title>
   <meta name="description" content="Baseline Rally was founded in 2016 by high school students who wanted an accessible rally scene. It does not matter what you drive." />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Anton&display=swap" rel="stylesheet" />
+  <!-- Preload the faces used above the fold so text renders in the brand
+       fonts on first paint rather than swapping in late. Blade Runner is home-page only,
+       so it is not preloaded here. -->
+  <link rel="preload" href="/fonts/DMSans-Variable.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/BarlowCondensed-BoldItalic.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="css/styles.css" />
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
   <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png" />
@@ -18,7 +20,7 @@
 
   <header class="site-header">
     <div class="container nav">
-      <a class="logo logo-lockup" href="/" aria-label="Baseline Rally home"><span class="logo-mark">BLR</span><span class="logo-word">Baselinerally</span></a>
+      <a class="logo" href="/" aria-label="Baseline Rally home"><img src="/img/blr-logo.png" width="585" height="240" alt="" /></a>
       <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="nav-links">&#9776;</button>
       <ul class="nav-links" id="nav-links">
         <li><a href="/">Home</a></li>
@@ -36,10 +38,14 @@
 
     <section class="section">
       <div class="container">
-        <div class="media-frame" style="margin-bottom:50px;">
+        <!-- figure/figcaption ties the caption to the photo for screen readers. -->
+        <figure class="photo-figure">
+          <div class="media-frame">
           <img src="img/about-featured.jpg" width="2048" height="1365"
                alt="Four cars lined up in a parking lot at the first Baseline Rally — a black Jeep Cherokee, a silver Scion tC, a dark green Mazda Miata, and a black BMW Z3 roadster." />
-        </div>
+          </div>
+          <figcaption>Baseline Rally&rsquo;s first rally from Grosse Pointe to Ann Arbor, circa 2016.</figcaption>
+        </figure>
 
         <div class="prose">
           <p>Baseline Rally (BLR) was founded in 2016 by a group of high school students who shared a love for cars but felt shut out of the traditional rally scene. At the time, many automotive rallies came with major financial barriers that made them inaccessible to younger enthusiasts like us. Rather than waiting for an opportunity to be included, we decided to create our own.</p>
@@ -70,7 +76,7 @@
   <footer class="site-footer">
     <div class="container footer-grid">
       <div class="footer-brand">
-        <a class="logo" href="/">B<span>L</span>R</a>
+        <a class="logo" href="/" aria-label="Baseline Rally home"><img src="/img/blr-logo.png" width="585" height="240" alt="" /></a>
       </div>
       <div>
         <p class="footer-heading">Explore</p>
@@ -93,7 +99,7 @@
       </div>
     </div>
     <div class="container">
-      <p class="copyright">&copy; 2026 Baseline Rally LLC. All rights reserved.</p>
+      <p class="copyright">&copy; 2027 Baseline Rally LLC. All rights reserved.</p>
     </div>
   </footer>
 

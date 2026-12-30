@@ -5,9 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Baseline Rally &middot; Sponsorship</title>
   <meta name="description" content="Sponsor Baseline Rally and connect your business with an active, growing local automotive community." />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Anton&display=swap" rel="stylesheet" />
+  <!-- Preload the faces used above the fold so text renders in the brand
+       fonts on first paint rather than swapping in late. Blade Runner is home-page only,
+       so it is not preloaded here. -->
+  <link rel="preload" href="/fonts/DMSans-Variable.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/BarlowCondensed-BoldItalic.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="css/styles.css" />
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
   <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png" />
@@ -18,7 +20,7 @@
 
   <header class="site-header">
     <div class="container nav">
-      <a class="logo logo-lockup" href="/" aria-label="Baseline Rally home"><span class="logo-mark">BLR</span><span class="logo-word">Baselinerally</span></a>
+      <a class="logo" href="/" aria-label="Baseline Rally home"><img src="/img/blr-logo.png" width="585" height="240" alt="" /></a>
       <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="nav-links">&#9776;</button>
       <ul class="nav-links" id="nav-links">
         <li><a href="/">Home</a></li>
@@ -36,9 +38,30 @@
 
     <section class="section">
       <div class="container">
-        <div class="media-frame" style="margin-bottom:50px;">
-          <img src="img/sponsorship-featured.jpg" width="1600" height="1067"
-               alt="A white Cadillac hearse lettered &quot;El Diablo Blanco&quot; with its hood raised, wearing a Baseline Rally door decal, parked on the grass overlooking the lake." />
+        <!-- Photo carousel (js/carousel.js). Slides live here so each page's set
+             can be changed on its own: add, remove or reorder <figure>s.
+             Several slides reuse files from img/carousel/home/ (same photos,
+             so no duplicate copies); the Sponsorship-only shots are in sponsorship/.
+             The FIRST slide must keep a real src and class is-active, so it
+             shows with no fade and even without JavaScript. The rest use
+             data-src and load just before they show.
+             To protect a subject from the 16:9 crop, add style="object-position: X% Y%". -->
+        <div class="carousel" style="margin-bottom:50px;" data-carousel role="region" aria-roledescription="carousel" aria-label="Baseline Rally sponsorship photos" tabindex="0">
+          <div class="carousel-track">
+            <figure class="carousel-slide is-active"><img src="img/carousel/sponsorship/sponsorship-01-1600.jpg" srcset="img/carousel/sponsorship/sponsorship-01-800.jpg 800w, img/carousel/sponsorship/sponsorship-01-1600.jpg 1600w" sizes="(max-width: 1120px) calc(100vw - 40px), 1080px" width="1600" height="1067" fetchpriority="high" alt="A white Audi wagon wearing a Baseline Rally door panel and a column of sponsor decals, parked outside the Motor City Car Club." /></figure>
+            <figure class="carousel-slide"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="img/carousel/sponsorship/sponsorship-02-1600.jpg" data-srcset="img/carousel/sponsorship/sponsorship-02-800.jpg 800w, img/carousel/sponsorship/sponsorship-02-1600.jpg 1600w" sizes="(max-width: 1120px) calc(100vw - 40px), 1080px" width="1600" height="1067" decoding="async" alt="An Autostrada sponsor table set up beside a black Porsche 911 inside a garage." /></figure>
+            <figure class="carousel-slide"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="img/carousel/sponsorship/sponsorship-03-1600.jpg" data-srcset="img/carousel/sponsorship/sponsorship-03-800.jpg 800w, img/carousel/sponsorship/sponsorship-03-1600.jpg 1600w" sizes="(max-width: 1120px) calc(100vw - 40px), 1080px" width="1600" height="1067" decoding="async" alt="Two participants applying a Baseline Rally door panel and sponsor decals to a black car." /></figure>
+            <figure class="carousel-slide"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="img/carousel/sponsorship/sponsorship-04-1600.jpg" data-srcset="img/carousel/sponsorship/sponsorship-04-800.jpg 800w, img/carousel/sponsorship/sponsorship-04-1600.jpg 1600w" sizes="(max-width: 1120px) calc(100vw - 40px), 1080px" width="1600" height="1067" decoding="async" alt="A participant smoothing an Underground Printing sponsor decal onto the fender of a black car." /></figure>
+            <figure class="carousel-slide"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="img/carousel/home/home-04-1600.jpg" data-srcset="img/carousel/home/home-04-800.jpg 800w, img/carousel/home/home-04-1600.jpg 1600w" sizes="(max-width: 1120px) calc(100vw - 40px), 1080px" width="1600" height="1067" decoding="async" alt="A large group of rally attendees posing outside the Motor City Car Club, with a white Porsche in rainbow livery in front." /></figure>
+            <figure class="carousel-slide"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="img/carousel/home/home-32-1600.jpg" data-srcset="img/carousel/home/home-32-800.jpg 800w, img/carousel/home/home-32-1600.jpg 1600w" sizes="(max-width: 1120px) calc(100vw - 40px), 1080px" width="1600" height="1067" decoding="async" alt="Organizers presenting a trophy to rally participants beside a car with its hood open." /></figure>
+            <figure class="carousel-slide"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="img/carousel/home/home-34-1600.jpg" data-srcset="img/carousel/home/home-34-800.jpg 800w, img/carousel/home/home-34-1600.jpg 1600w" sizes="(max-width: 1120px) calc(100vw - 40px), 1080px" width="1600" height="1067" decoding="async" alt="A participant photographing a trophy winner beside a white Audi TT in rainbow livery." /></figure>
+            <figure class="carousel-slide"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="img/carousel/home/home-39-1600.jpg" data-srcset="img/carousel/home/home-39-800.jpg 800w, img/carousel/home/home-39-1600.jpg 1600w" sizes="(max-width: 1120px) calc(100vw - 40px), 1080px" width="1600" height="1067" decoding="async" alt="A white Cadillac hearse lettered &quot;El Diablo Blanco&quot; with its hood raised, wearing a Baseline Rally door decal, parked on the grass overlooking the lake." /></figure>
+          </div>
+          <button class="carousel-btn carousel-prev" type="button" aria-label="Previous photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+          <button class="carousel-btn carousel-next" type="button" aria-label="Next photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+          <button class="carousel-btn carousel-toggle" type="button" aria-label="Pause slideshow"><svg class="icon-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg><svg class="icon-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg></button>
+          <p class="carousel-count" aria-hidden="true">1 / 8</p>
+          <p class="carousel-live sr-only" aria-live="polite"></p>
         </div>
 
         <div class="prose">
@@ -55,7 +78,14 @@
 
         <div class="contact-strip" style="margin-top:40px;">
           <a class="btn" href="mailto:baselinerallys@gmail.com?subject=Baseline%20Rally%20Sponsorship%20Inquiry">Become a Sponsor</a>
-          <p style="color:var(--muted); margin-top:18px;">Sponsorship contact: <a href="mailto:baselinerallys@gmail.com">baselinerallys@gmail.com</a></p>
+          <!-- The address stays visible and selectable. The Copy button is for
+               visitors whose computer has no mail app set up: on those, the
+               mailto: button above opens nothing at all, which is what the
+               "clicks appear to do nothing" reports were. -->
+          <p class="sponsor-contact">Sponsorship contact: <a href="mailto:baselinerallys@gmail.com">baselinerallys@gmail.com</a>
+            <button class="copy-email" type="button" data-copy="baselinerallys@gmail.com" hidden>Copy email</button>
+          </p>
+          <p class="copy-status" role="status"></p>
         </div>
       </div>
     </section>
@@ -64,7 +94,7 @@
   <footer class="site-footer">
     <div class="container footer-grid">
       <div class="footer-brand">
-        <a class="logo" href="/">B<span>L</span>R</a>
+        <a class="logo" href="/" aria-label="Baseline Rally home"><img src="/img/blr-logo.png" width="585" height="240" alt="" /></a>
       </div>
       <div>
         <p class="footer-heading">Explore</p>
@@ -87,10 +117,11 @@
       </div>
     </div>
     <div class="container">
-      <p class="copyright">&copy; 2026 Baseline Rally LLC. All rights reserved.</p>
+      <p class="copyright">&copy; 2027 Baseline Rally LLC. All rights reserved.</p>
     </div>
   </footer>
 
   <script src="js/main.js"></script>
+  <script src="js/carousel.js"></script>
 </body>
 </html>
