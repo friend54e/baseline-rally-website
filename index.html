@@ -38,15 +38,14 @@
     </div>
   </header>
 
-  <!-- Event announcement banner: links to Events.
-       Wording: avoid "Tap" (touch only), "Click" (mouse only) and "See"
-       (sight only). "Event Details" is a noun phrase, so it reads correctly
-       for touch, mouse, keyboard, screen-reader and switch users alike.
-       The ticker text is duplicated only so the marquee can loop seamlessly,
-       so it is hidden from assistive tech to avoid it being announced twice;
-       the aria-label is what screen readers actually read out. -->
-  <a class="event-banner" href="/events" aria-label="Upcoming Baseline Rally events — event details">
-    <span class="ticker" aria-hidden="true">Upcoming Baseline Rally Events &nbsp;•&nbsp; Event Details &nbsp;•&nbsp; Upcoming Baseline Rally Events &nbsp;•&nbsp; Event Details</span>
+  <!-- Event announcement banner: links to Events, styled as the yellow
+       construction tape from the Events page "2027 Events" display.
+       The lettering is repeated only so the tape can loop seamlessly (two
+       identical halves, moved by exactly -50%), so it is hidden from
+       assistive tech; the aria-label is what screen readers read out.
+       Hovering or focusing the banner stops the motion. -->
+  <a class="event-banner" href="/events" aria-label="2027 events coming soon: event details">
+    <span class="banner-track" aria-hidden="true"><span>/// 2027 Events coming soon</span><span>/// 2027 Events coming soon</span><span>/// 2027 Events coming soon</span><span>/// 2027 Events coming soon</span><span>/// 2027 Events coming soon</span><span>/// 2027 Events coming soon</span><span>/// 2027 Events coming soon</span><span>/// 2027 Events coming soon</span><span>/// 2027 Events coming soon</span><span>/// 2027 Events coming soon</span><span>/// 2027 Events coming soon</span><span>/// 2027 Events coming soon</span><span>/// 2027 Events coming soon</span><span>/// 2027 Events coming soon</span><span>/// 2027 Events coming soon</span><span>/// 2027 Events coming soon</span><span>/// 2027 Events coming soon</span><span>/// 2027 Events coming soon</span><span>/// 2027 Events coming soon</span><span>/// 2027 Events coming soon</span><span>/// 2027 Events coming soon</span><span>/// 2027 Events coming soon</span><span>/// 2027 Events coming soon</span><span>/// 2027 Events coming soon</span><span>/// 2027 Events coming soon</span><span>/// 2027 Events coming soon</span><span>/// 2027 Events coming soon</span><span>/// 2027 Events coming soon</span><span>/// 2027 Events coming soon</span><span>/// 2027 Events coming soon</span><span>/// 2027 Events coming soon</span><span>/// 2027 Events coming soon</span><span>/// 2027 Events coming soon</span><span>/// 2027 Events coming soon</span><span>/// 2027 Events coming soon</span><span>/// 2027 Events coming soon</span><span>/// 2027 Events coming soon</span><span>/// 2027 Events coming soon</span><span>/// 2027 Events coming soon</span><span>/// 2027 Events coming soon</span></span>
   </a>
 
   <main id="main">

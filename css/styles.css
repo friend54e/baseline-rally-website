@@ -151,24 +151,26 @@ h3 { font-size: 1.2rem; letter-spacing: .5px; }
 }
 
 /* ---- Event announcement banner ------------------------------ */
+/* Yellow construction tape, matching the Events page "coming soon" tapes:
+   black condensed italic lettering scrolling left on a seamless loop (the
+   track holds two identical halves and moves by -50%, reusing tape-left). */
 .event-banner {
-  display: block; background: var(--brand-red); color: #fff; text-align: center;
-  padding: 12px 16px; text-decoration: none; overflow: hidden;
+  display: block; overflow: hidden; white-space: nowrap; text-decoration: none;
+  background: var(--brand-yellow); color: #000; padding: .42em 0; line-height: 1;
+  font-family: var(--heading-font); font-weight: 700; font-style: italic;
+  text-transform: uppercase; letter-spacing: .02em; font-size: clamp(1.05rem, 2.2vw, 1.3rem);
+  box-shadow: 0 3px 0 rgba(0, 0, 0, .35);
 }
-.event-banner:hover { background: var(--brand-red-dark); color: #fff; text-decoration: none; }
+.event-banner:hover { color: #000; text-decoration: none; }
 /* Keyboard users need to see focus land on the banner too, not just hover. */
-.event-banner:focus-visible { outline: 3px solid var(--white); outline-offset: -3px; }
-.event-banner .ticker {
-  display: inline-block; white-space: nowrap; font-family: var(--body-font); font-weight: 700;
-  letter-spacing: 2px; text-transform: uppercase; font-size: 1rem;
-  animation: scroll-left 18s linear infinite;
-}
-@keyframes scroll-left {
-  0% { transform: translateX(60%); }
-  100% { transform: translateX(-100%); }
-}
+.event-banner:focus-visible { outline: 3px solid #000; outline-offset: -5px; }
+.banner-track { display: inline-flex; animation: tape-left 85s linear infinite; }
+.banner-track span { padding-right: .55em; }
+/* Moving content needs a way to stop it: pointing at or focusing the banner
+   holds it still, so it can be read and clicked. */
+.event-banner:hover .banner-track, .event-banner:focus-visible .banner-track { animation-play-state: paused; }
 @media (prefers-reduced-motion: reduce) {
-  .event-banner .ticker { animation: none; }
+  .banner-track { animation: none; }
 }
 
 /* ---- Hero --------------------------------------------------- */
