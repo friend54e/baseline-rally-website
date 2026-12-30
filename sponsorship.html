@@ -77,12 +77,15 @@
         </div>
 
         <div class="contact-strip" style="margin-top:40px;">
-          <a class="btn" href="mailto:baselinerallys@gmail.com?subject=Baseline%20Rally%20Sponsorship%20Inquiry">Become a Sponsor</a>
-          <!-- The address stays visible and selectable. The Copy button is for
-               visitors whose computer has no mail app set up: on those, the
-               mailto: button above opens nothing at all, which is what the
-               "clicks appear to do nothing" reports were. -->
-          <p class="sponsor-contact">Sponsorship contact: <a href="mailto:baselinerallys@gmail.com">baselinerallys@gmail.com</a>
+          <!-- data-mail-picker: on desktop, main.js opens a dialog to choose
+               Gmail, Outlook.com, Yahoo Mail or the mail app, because a bare
+               mailto: on a computer with no mail app set up opens nothing at
+               all (the "clicks appear to do nothing" reports). Phones, tablets
+               and no-JS visitors get the plain mailto: link. -->
+          <a class="btn" href="mailto:baselinerallys@gmail.com?subject=Baseline%20Rally%20Sponsorship%20Inquiry" data-mail-picker>Become a Sponsor</a>
+          <!-- The address stays visible and selectable, with a Copy button for
+               anyone who'd rather paste it into their own email. -->
+          <p class="sponsor-contact">Sponsorship contact: <a href="mailto:baselinerallys@gmail.com" data-mail-picker>baselinerallys@gmail.com</a>
             <button class="copy-email" type="button" data-copy="baselinerallys@gmail.com" hidden>Copy email</button>
           </p>
           <p class="copy-status" role="status"></p>
@@ -108,7 +111,7 @@
       <div>
         <p class="footer-heading">Connect</p>
         <ul class="footer-links">
-          <li><a href="mailto:baselinerallys@gmail.com">baselinerallys@gmail.com</a></li>
+          <li><a href="mailto:baselinerallys@gmail.com" data-mail-picker>baselinerallys@gmail.com</a></li>
         </ul>
         <div class="footer-social" style="margin-top:12px;">
           <a href="https://www.instagram.com/baselinerally.official" target="_blank" rel="noopener"><img src="img/instagram.svg" alt="" width="22" height="22" />Instagram</a>
